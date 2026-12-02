@@ -1,0 +1,17 @@
+[SOURCE: SYNTHETIC — illustrative clinic guidelines created for a medical RAG prototype demo. Educational demo content only.]
+
+CLINIC GUIDELINES — LAB PREPARATION & MEDICATION SAFETY
+
+Fasting Blood Tests (Lipid Panel & Fasting Blood Glucose)
+- Fasting Duration: Patients scheduled for a fasting blood glucose test or complete lipid panel must fast for 8 to 12 hours before sample collection.
+- Allowed Intake: Plain water is permitted and encouraged so you stay hydrated for easier blood draw.
+- What to Avoid: Do not consume tea, coffee (even black coffee), milk, fruit juice, soda, chewing gum, or alcohol during the fasting window.
+- Morning Medications: Routine morning blood pressure or thyroid medications may be taken with a small sip of plain water unless your doctor specifically instructed you to hold them. Diabetes medications (such as insulin or sulfonylureas) should NOT be taken while fasting until after the blood draw and breakfast, unless directed otherwise by your clinician.
+
+Thyroid Panel (TSH, Free T4)
+No fasting is required for a standard thyroid panel. However, if you take levothyroxine, schedule the blood draw before taking your morning dose so transient hormone peaks do not skew Free T4 results. Also stop biotin (Vitamin B7) supplements for at least 48 hours prior to thyroid testing, as biotin can interfere with lab assays.
+
+Medication Safety & Storage Guidelines
+- Antibiotics: Complete the full prescribed course of antibiotics even if symptoms improve earlier, unless your doctor advises stopping due to an adverse reaction. Never share leftover antibiotics.
+- Insulin Storage: Unopened insulin vials and pens should be stored in a refrigerator between 2°C and 8°C (never frozen). Once in use, most insulin pens may be kept at room temperature (below 30°C) for up to 28 days, away from direct sunlight and heat.
+- Pain Relievers (NSAIDs vs. Acetaminophen/Paracetamol): Patients with chronic kidney disease, active stomach ulcers, or those on blood thinners should consult their clinician before taking NSAIDs such as ibuprofen or naproxen. Do not exceed 3,000–4,000 mg of acetaminophen (paracetamol) in 24 hours from all combined cold and pain products.

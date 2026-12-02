@@ -1,0 +1,21 @@
+[SOURCE: SYNTHETIC — illustrative annual report created for a medical RAG prototype demo. All figures are fictional.]
+
+PROGRAM REPORT — 2025 COMMUNITY DIABETES & HYPERTENSION SCREENING CAMP
+
+Overview
+In November 2025, MediCare Community Clinic conducted its annual "Healthy Bengaluru Screening Drive" across four neighborhood community centers in East Bengaluru (Indiranagar, Ulsoor, Domlur, and CV Raman Nagar). The campaign offered free blood pressure checks, point-of-care HbA1c testing, BMI assessment, and brief lifestyle counseling.
+
+Screening Reach & Findings
+- Total Participants Screened: 1,420 adults aged 25 to 75 completed the screening camp over two weekends.
+- Elevated Blood Pressure Detected: 318 participants (22.4%) recorded blood pressure in the Stage 1 or Stage 2 hypertension range; 94 of them were previously undiagnosed.
+- Glycemic Screening (HbA1c): 264 participants (18.6%) had HbA1c levels in the prediabetes range (5.7% to 6.4%), and 112 participants (7.9%) had HbA1c of 6.5% or higher indicating likely diabetes.
+- Urgent Referrals: 7 participants presented with asymptomatic hypertensive crisis readings (>180/120 mmHg) and were escorted for same-day physician evaluation.
+
+Follow-Up Care Enrollment
+Of the 206 participants newly flagged for hypertension or likely diabetes, 168 enrolled in MediCare Community Clinic's 6-month Chronic Care Follow-Up Track, which provides discounted monthly nurse check-ins, dietary counseling, and quarterly lab monitoring.
+
+Partners & Staffing
+The camp was staffed by 6 primary care physicians, 14 registered nurses, 4 clinical dietitians, and 12 medical student volunteers from St. John's Medical Outreach Group. Point-of-care HbA1c cartridges were funded through the MediCare Preventive Health Grant.
+
+Key Operational Lesson
+Coordinators noted that afternoon turnout dropped when fasting glucose was requested, so future camps will standardize on non-fasting HbA1c and random blood glucose testing to maximize community participation.
