@@ -8,6 +8,10 @@ import numpy as np
 REFUSAL_MESSAGE = (
     "I couldn't find that in MediCare Clinic's verified medical records or guidelines."
 )
+EMERGENCY_FALLBACK_MESSAGE = (
+    "Potential medical emergency detected. Please call local emergency services (108 / 112 / 911) "
+    "or go to the nearest emergency department immediately—do not wait in an outpatient queue."
+)
 
 # High-risk emergency phrases that warrant an immediate emergency care banner
 EMERGENCY_PATTERNS = [

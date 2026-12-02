@@ -5,6 +5,7 @@ from sentence_transformers import SentenceTransformer
 import streamlit as st
 
 from rag_engine import (
+    EMERGENCY_FALLBACK_MESSAGE,
     REFUSAL_MESSAGE,
     build_clinical_system_prompt,
     detect_emergency_keywords,
@@ -342,11 +343,14 @@ if user_query:
                 # 1. Pre-LLM cosine similarity threshold check
                 # 2. Strict clinical grounding prompt + post-LLM refusal check
                 if not is_relevant:
-                    response_placeholder.markdown(REFUSAL_MESSAGE)
+                    fallback_msg = (
+                        EMERGENCY_FALLBACK_MESSAGE if emergency_alert else REFUSAL_MESSAGE
+                    )
+                    response_placeholder.markdown(fallback_msg)
                     st.session_state.messages.append(
                         {
                             "role": "assistant",
-                            "content": REFUSAL_MESSAGE,
+                            "content": fallback_msg,
                             "citations": None,
                             "emergency_alert": emergency_alert,
                         }
