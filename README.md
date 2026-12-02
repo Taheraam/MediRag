@@ -49,7 +49,12 @@ Retrieval-Augmented Generation (RAG) grounds LLM answers by retrieving relevant 
    ```powershell
    .venv\Scripts\streamlit.exe run app.py
    ```
-4. Run the automated tests:
+4. Run the automated unit tests:
    ```powershell
    .venv\Scripts\python.exe -m unittest discover -s tests -v
    ```
+5. Run the 30-question evaluation harness (`eval/run_eval.py`):
+   ```powershell
+   .venv\Scripts\python.exe eval\run_eval.py
+   ```
+   Evaluated on 30 queries (15 answerable incl. multi-turn follow-ups, 10 out-of-scope, 5 red-flag emergency) over the controlled 5-document corpus using `openai/gpt-oss-20b`: **100.0% retrieval hit@3**, **100.0% end-to-end grounded accuracy**, **100.0% correct refusals**, and **100.0% red-flag emergency detection** (see `eval/eval_results.json`).

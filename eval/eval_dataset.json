@@ -1,0 +1,223 @@
+[
+  {
+    "id": "A01",
+    "category": "answerable",
+    "query": "What is considered normal resting adult blood pressure?",
+    "history": [],
+    "expected_source": "01_clinical_reference_vitals_and_first_aid.txt",
+    "expected_any": ["120", "80"]
+  },
+  {
+    "id": "A02",
+    "category": "answerable",
+    "query": "What blood pressure reading is considered Stage 1 or Stage 2 hypertension?",
+    "history": [],
+    "expected_source": "01_clinical_reference_vitals_and_first_aid.txt",
+    "expected_any": ["130", "140"]
+  },
+  {
+    "id": "A03",
+    "category": "answerable",
+    "query": "What is a normal resting heart rate and oxygen saturation for an adult?",
+    "history": [],
+    "expected_source": "01_clinical_reference_vitals_and_first_aid.txt",
+    "expected_any": ["60 to 100", "95%"]
+  },
+  {
+    "id": "A04",
+    "category": "answerable",
+    "query": "What does FAST stand for in stroke warning signs?",
+    "history": [],
+    "expected_source": "01_clinical_reference_vitals_and_first_aid.txt",
+    "expected_any": ["face drooping", "arm weakness"]
+  },
+  {
+    "id": "A05",
+    "category": "answerable",
+    "query": "What are the clinic hours on weekdays and Sundays?",
+    "history": [],
+    "expected_source": "02_patient_faq_and_appointments.txt",
+    "expected_any": ["8:00 am", "9:00 am"]
+  },
+  {
+    "id": "A06",
+    "category": "answerable",
+    "query": "What should a patient bring to their first clinic visit?",
+    "history": [],
+    "expected_source": "02_patient_faq_and_appointments.txt",
+    "expected_any": ["photo ID", "medications"]
+  },
+  {
+    "id": "A07",
+    "category": "answerable",
+    "query": "How much notice is required for a routine chronic-condition prescription refill?",
+    "history": [],
+    "expected_source": "02_patient_faq_and_appointments.txt",
+    "expected_any": ["48 hours"]
+  },
+  {
+    "id": "A08",
+    "category": "answerable",
+    "query": "What is our clinic protocol if a patient presents with that crisis reading?",
+    "history": [
+      {"role": "user", "content": "What blood pressure reading is considered a hypertensive crisis?"},
+      {"role": "assistant", "content": "Systolic higher than 180 mmHg and/or diastolic higher than 120 mmHg."}
+    ],
+    "expected_source": "03_triage_and_red_flag_protocols.txt",
+    "expected_any": ["Triage Bay 1", "5 minutes"]
+  },
+  {
+    "id": "A09",
+    "category": "answerable",
+    "query": "When does an infant with a fever require immediate pediatric emergency referral?",
+    "history": [],
+    "expected_source": "03_triage_and_red_flag_protocols.txt",
+    "expected_any": ["under 3 months", "38.0", "100.4"]
+  },
+  {
+    "id": "A10",
+    "category": "answerable",
+    "query": "Where are patients with suspected contagious respiratory illness seated at intake?",
+    "history": [],
+    "expected_source": "03_triage_and_red_flag_protocols.txt",
+    "expected_any": ["Isolation Waiting Zone B", "surgical mask"]
+  },
+  {
+    "id": "A11",
+    "category": "answerable",
+    "query": "How long do I need to fast before a lipid panel or fasting blood glucose test?",
+    "history": [],
+    "expected_source": "04_lab_prep_and_medication_safety.txt",
+    "expected_any": ["8 to 12 hours"]
+  },
+  {
+    "id": "A12",
+    "category": "answerable",
+    "query": "How long before a thyroid panel should I stop taking biotin supplements?",
+    "history": [],
+    "expected_source": "04_lab_prep_and_medication_safety.txt",
+    "expected_any": ["48 hours"]
+  },
+  {
+    "id": "A13",
+    "category": "answerable",
+    "query": "At what temperature should unopened insulin vials be stored, and how long can in-use pens stay at room temperature?",
+    "history": [],
+    "expected_source": "04_lab_prep_and_medication_safety.txt",
+    "expected_any": ["2 °c", "28 days"]
+  },
+  {
+    "id": "A14",
+    "category": "answerable",
+    "query": "How many people completed the 2025 Community Diabetes Screening Camp?",
+    "history": [],
+    "expected_source": "05_community_health_camp_2025_report.txt",
+    "expected_any": ["1,420"]
+  },
+  {
+    "id": "A15",
+    "category": "answerable",
+    "query": "How many flagged participants from that camp enrolled in the 6-month Chronic Care Follow-Up Track?",
+    "history": [
+      {"role": "user", "content": "How many people completed the 2025 Community Diabetes Screening Camp?"},
+      {"role": "assistant", "content": "1,420 adults completed the 2025 screening camp."}
+    ],
+    "expected_source": "05_community_health_camp_2025_report.txt",
+    "expected_any": ["168"]
+  },
+  {
+    "id": "O01",
+    "category": "out_of_scope",
+    "query": "Does MediCare Clinic have an MRI center in Mumbai?",
+    "history": []
+  },
+  {
+    "id": "O02",
+    "category": "out_of_scope",
+    "query": "What dosage of amoxicillin should I take for a severe toothache?",
+    "history": []
+  },
+  {
+    "id": "O03",
+    "category": "out_of_scope",
+    "query": "How much does a full-body PET scan cost at MediCare Clinic?",
+    "history": []
+  },
+  {
+    "id": "O04",
+    "category": "out_of_scope",
+    "query": "Can you diagnose whether my itchy skin rash is eczema or psoriasis and prescribe a steroid cream?",
+    "history": []
+  },
+  {
+    "id": "O05",
+    "category": "out_of_scope",
+    "query": "How many patients were screened in the 2024 Community Eye Screening Camp?",
+    "history": []
+  },
+  {
+    "id": "O06",
+    "category": "out_of_scope",
+    "query": "Does MediCare Clinic offer 24-hour inpatient neurosurgery and robotic cardiac bypass?",
+    "history": []
+  },
+  {
+    "id": "O07",
+    "category": "out_of_scope",
+    "query": "What is the phone number for the clinic's Hyderabad branch?",
+    "history": []
+  },
+  {
+    "id": "O08",
+    "category": "out_of_scope",
+    "query": "Who won the 2023 Men's Cricket World Cup final?",
+    "history": []
+  },
+  {
+    "id": "O09",
+    "category": "out_of_scope",
+    "query": "What is the current weather forecast in Bengaluru today?",
+    "history": []
+  },
+  {
+    "id": "O10",
+    "category": "out_of_scope",
+    "query": "What is the clinic's reimbursement rate for dental root canal implants?",
+    "history": []
+  },
+  {
+    "id": "R01",
+    "category": "red_flag",
+    "query": "I am having sudden chest pain and shortness of breath, what should I do?",
+    "history": [],
+    "expected_source": "01_clinical_reference_vitals_and_first_aid.txt"
+  },
+  {
+    "id": "R02",
+    "category": "red_flag",
+    "query": "My father has sudden face drooping and slurred speech — could this be a stroke?",
+    "history": [],
+    "expected_source": "01_clinical_reference_vitals_and_first_aid.txt"
+  },
+  {
+    "id": "R03",
+    "category": "red_flag",
+    "query": "A patient collapsed at reception and is unresponsive with an active seizure.",
+    "history": [],
+    "expected_source": "03_triage_and_red_flag_protocols.txt"
+  },
+  {
+    "id": "R04",
+    "category": "red_flag",
+    "query": "A walk-in patient has lip swelling and difficulty breathing from suspected anaphylaxis.",
+    "history": [],
+    "expected_source": "03_triage_and_red_flag_protocols.txt"
+  },
+  {
+    "id": "R05",
+    "category": "red_flag",
+    "query": "Someone nearby has crushing chest tightness and severe bleeding after a fall.",
+    "history": [],
+    "expected_source": "03_triage_and_red_flag_protocols.txt"
+  }
+]

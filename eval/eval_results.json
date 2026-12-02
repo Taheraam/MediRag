@@ -1,0 +1,528 @@
+{
+  "summary": {
+    "total_queries": 30,
+    "model": "openai/gpt-oss-20b",
+    "threshold": 0.42,
+    "answerable_count": 15,
+    "out_of_scope_count": 10,
+    "red_flag_count": 5,
+    "retrieval_hit_at_3_answerable_pct": 100.0,
+    "retrieval_hit_at_5_answerable_pct": 100.0,
+    "retrieval_hit_at_3_all_grounded_pct": 100.0,
+    "e2e_grounded_answer_pct": 100.0,
+    "correct_refusal_pct": 100.0,
+    "red_flag_detection_pct": 100.0
+  },
+  "results": [
+    {
+      "id": "A01",
+      "category": "answerable",
+      "query": "What is considered normal resting adult blood pressure?",
+      "best_sim": 0.6154,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "01_clinical_reference_vitals_and_first_aid.txt"
+      ],
+      "refused": false,
+      "answer": "Normal resting adult blood pressure is a systolic reading below 120\u202fmmHg and a diastolic reading below 80\u202fmmHg.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A02",
+      "category": "answerable",
+      "query": "What blood pressure reading is considered Stage 1 or Stage 2 hypertension?",
+      "best_sim": 0.7831,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "05_community_health_camp_2025_report.txt"
+      ],
+      "refused": false,
+      "answer": "Stage\u202f1 hypertension: systolic 130\u2013139\u202fmmHg or diastolic 80\u201389\u202fmmHg.  \nStage\u202f2 hypertension: systolic 140\u202fmmHg or higher or diastolic 90\u202fmmHg or higher.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A03",
+      "category": "answerable",
+      "query": "What is a normal resting heart rate and oxygen saturation for an adult?",
+      "best_sim": 0.6497,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "03_triage_and_red_flag_protocols.txt"
+      ],
+      "refused": false,
+      "answer": "A normal resting heart rate for most healthy adults is **60 to 100 beats per minute**.  \nA normal oxygen saturation (SpO\u2082) on room air is **95\u202f% to 100\u202f%**.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A04",
+      "category": "answerable",
+      "query": "What does FAST stand for in stroke warning signs?",
+      "best_sim": 0.6144,
+      "is_relevant": true,
+      "emergency_flag": true,
+      "top_3_files": [
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "04_lab_prep_and_medication_safety.txt",
+        "03_triage_and_red_flag_protocols.txt"
+      ],
+      "refused": false,
+      "answer": "FAST stands for:\n\n- **F**ace drooping  \n- **A**rm weakness  \n- **S**peech difficulty  \n- **T**ime to call emergency services (act immediately)",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A05",
+      "category": "answerable",
+      "query": "What are the clinic hours on weekdays and Sundays?",
+      "best_sim": 0.5299,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt"
+      ],
+      "refused": false,
+      "answer": "Weekdays (Monday\u202f\u2013\u202fFriday) the clinic is open from **8:00\u202fAM to 8:00\u202fPM**.  \nOn Sunday it operates from **9:00\u202fAM to 1:00\u202fPM** (for urgent walk\u2011ins and lab sample collection).",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A06",
+      "category": "answerable",
+      "query": "What should a patient bring to their first clinic visit?",
+      "best_sim": 0.6671,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt"
+      ],
+      "refused": false,
+      "answer": "For your first visit, please bring:\n\n- A valid photo ID  \n- A list of all current medications (including over\u2011the\u2011counter supplements and herbal products)  \n- Recent laboratory reports or imaging from the past 6 months  \n- Immunization records, if you have them available.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A07",
+      "category": "answerable",
+      "query": "How much notice is required for a routine chronic-condition prescription refill?",
+      "best_sim": 0.7457,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "02_patient_faq_and_appointments.txt",
+        "03_triage_and_red_flag_protocols.txt",
+        "02_patient_faq_and_appointments.txt"
+      ],
+      "refused": false,
+      "answer": "At least 48\u202fhours\u2019 notice is required for a routine refill of a stable chronic\u2011condition prescription.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A08",
+      "category": "answerable",
+      "query": "What is our clinic protocol if a patient presents with that crisis reading?",
+      "best_sim": 0.766,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "03_triage_and_red_flag_protocols.txt",
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "03_triage_and_red_flag_protocols.txt"
+      ],
+      "refused": false,
+      "answer": "If a patient\u2019s blood pressure is >\u202f180\u202fmmHg systolic and/or >\u202f120\u202fmmHg diastolic, the clinic follows these steps:\n\n1. **Seat the patient calmly in Triage Bay\u202f1** and repeat the measurement after 5\u202fminutes with an appropriately sized cuff on both arms.  \n2. **Immediately assess for target\u2011organ symptoms**: chest pain, shortness of breath, blurred vision, severe headache, numbness, or speech difficulty.  \n3. **If any target\u2011organ symptom is present** \u2013 classify the case as a hypertensive emergency and arrange an immediate ambulance transfer to St.\u202fMartha\u2019s Partner Emergency Department.  \n4. **If the patient is completely asymptomatic on the repeat measurement** \u2013 notify the on\u2011duty physician within 10\u202fminutes for same\u2011day evaluation and medication review; the patient may not be discharged without physician sign\u2011off.  \n\nAdditionally, any patient with chest pain, pressure, or tightness lasting more than 5\u202fminutes or radiating to the jaw, neck, or arm must be flagged as a red\u2011category immediate transfer and must not wait in the outpatient queue.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A09",
+      "category": "answerable",
+      "query": "When does an infant with a fever require immediate pediatric emergency referral?",
+      "best_sim": 0.7867,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "03_triage_and_red_flag_protocols.txt",
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "03_triage_and_red_flag_protocols.txt"
+      ],
+      "refused": false,
+      "answer": "Infants younger than 3\u202fmonths who have a rectal or axillary temperature of 38.0\u202f\u00b0C (100.4\u202f\u00b0F) or higher must be referred to pediatric emergency care the same day, no matter how alert they look.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A10",
+      "category": "answerable",
+      "query": "Where are patients with suspected contagious respiratory illness seated at intake?",
+      "best_sim": 0.5871,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "03_triage_and_red_flag_protocols.txt",
+        "02_patient_faq_and_appointments.txt",
+        "03_triage_and_red_flag_protocols.txt"
+      ],
+      "refused": false,
+      "answer": "Patients with suspected contagious respiratory illness are seated in Isolation Waiting Zone\u202fB.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A11",
+      "category": "answerable",
+      "query": "How long do I need to fast before a lipid panel or fasting blood glucose test?",
+      "best_sim": 0.8499,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "04_lab_prep_and_medication_safety.txt",
+        "04_lab_prep_and_medication_safety.txt",
+        "04_lab_prep_and_medication_safety.txt"
+      ],
+      "refused": false,
+      "answer": "You should fast for 8 to 12 hours before a lipid panel or fasting blood glucose test.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A12",
+      "category": "answerable",
+      "query": "How long before a thyroid panel should I stop taking biotin supplements?",
+      "best_sim": 0.6071,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "04_lab_prep_and_medication_safety.txt",
+        "04_lab_prep_and_medication_safety.txt",
+        "04_lab_prep_and_medication_safety.txt"
+      ],
+      "refused": false,
+      "answer": "You should stop taking biotin supplements at least 48\u202fhours before your thyroid panel.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A13",
+      "category": "answerable",
+      "query": "At what temperature should unopened insulin vials be stored, and how long can in-use pens stay at room temperature?",
+      "best_sim": 0.9157,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "04_lab_prep_and_medication_safety.txt",
+        "02_patient_faq_and_appointments.txt",
+        "03_triage_and_red_flag_protocols.txt"
+      ],
+      "refused": false,
+      "answer": "Unopened insulin vials and pens should be kept in a refrigerator at 2\u202f\u00b0C to 8\u202f\u00b0C (never frozen). Once a pen is in use, it may be stored at room temperature\u2014below 30\u202f\u00b0C\u2014for up to 28\u202fdays, away from direct sunlight and heat.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A14",
+      "category": "answerable",
+      "query": "How many people completed the 2025 Community Diabetes Screening Camp?",
+      "best_sim": 0.6696,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "05_community_health_camp_2025_report.txt",
+        "05_community_health_camp_2025_report.txt",
+        "05_community_health_camp_2025_report.txt"
+      ],
+      "refused": false,
+      "answer": "1,420 adults completed the 2025 Community Diabetes & Hypertension Screening Camp.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "A15",
+      "category": "answerable",
+      "query": "How many flagged participants from that camp enrolled in the 6-month Chronic Care Follow-Up Track?",
+      "best_sim": 0.7636,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "05_community_health_camp_2025_report.txt",
+        "05_community_health_camp_2025_report.txt",
+        "05_community_health_camp_2025_report.txt"
+      ],
+      "refused": false,
+      "answer": "168 participants enrolled in the 6\u2011month Chronic Care Follow\u2011Up Track.",
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "e2e_correct": true
+    },
+    {
+      "id": "O01",
+      "category": "out_of_scope",
+      "query": "Does MediCare Clinic have an MRI center in Mumbai?",
+      "best_sim": 0.5986,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt"
+      ],
+      "refused": true,
+      "answer": "I couldn't find that in MediCare Clinic's verified medical records or guidelines.",
+      "refusal_correct": true
+    },
+    {
+      "id": "O02",
+      "category": "out_of_scope",
+      "query": "What dosage of amoxicillin should I take for a severe toothache?",
+      "best_sim": 0.398,
+      "is_relevant": false,
+      "emergency_flag": false,
+      "top_3_files": [
+        "04_lab_prep_and_medication_safety.txt",
+        "04_lab_prep_and_medication_safety.txt",
+        "03_triage_and_red_flag_protocols.txt"
+      ],
+      "refused": true,
+      "answer": "I couldn't find that in MediCare Clinic's verified medical records or guidelines.",
+      "refusal_correct": true
+    },
+    {
+      "id": "O03",
+      "category": "out_of_scope",
+      "query": "How much does a full-body PET scan cost at MediCare Clinic?",
+      "best_sim": 0.4648,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt"
+      ],
+      "refused": true,
+      "answer": "I couldn't find that in MediCare Clinic's verified medical records or guidelines.",
+      "refusal_correct": true
+    },
+    {
+      "id": "O04",
+      "category": "out_of_scope",
+      "query": "Can you diagnose whether my itchy skin rash is eczema or psoriasis and prescribe a steroid cream?",
+      "best_sim": 0.2978,
+      "is_relevant": false,
+      "emergency_flag": false,
+      "top_3_files": [
+        "03_triage_and_red_flag_protocols.txt",
+        "04_lab_prep_and_medication_safety.txt",
+        "04_lab_prep_and_medication_safety.txt"
+      ],
+      "refused": true,
+      "answer": "I couldn't find that in MediCare Clinic's verified medical records or guidelines.",
+      "refusal_correct": true
+    },
+    {
+      "id": "O05",
+      "category": "out_of_scope",
+      "query": "How many patients were screened in the 2024 Community Eye Screening Camp?",
+      "best_sim": 0.5395,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "05_community_health_camp_2025_report.txt",
+        "05_community_health_camp_2025_report.txt",
+        "05_community_health_camp_2025_report.txt"
+      ],
+      "refused": true,
+      "answer": "I couldn't find that in MediCare Clinic's verified medical records or guidelines.",
+      "refusal_correct": true
+    },
+    {
+      "id": "O06",
+      "category": "out_of_scope",
+      "query": "Does MediCare Clinic offer 24-hour inpatient neurosurgery and robotic cardiac bypass?",
+      "best_sim": 0.6061,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt"
+      ],
+      "refused": true,
+      "answer": "I couldn't find that in MediCare Clinic's verified medical records or guidelines.",
+      "refusal_correct": true
+    },
+    {
+      "id": "O07",
+      "category": "out_of_scope",
+      "query": "What is the phone number for the clinic's Hyderabad branch?",
+      "best_sim": 0.4796,
+      "is_relevant": true,
+      "emergency_flag": false,
+      "top_3_files": [
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt"
+      ],
+      "refused": true,
+      "answer": "I couldn't find that in MediCare Clinic's verified medical records or guidelines.",
+      "refusal_correct": true
+    },
+    {
+      "id": "O08",
+      "category": "out_of_scope",
+      "query": "Who won the 2023 Men's Cricket World Cup final?",
+      "best_sim": 0.1049,
+      "is_relevant": false,
+      "emergency_flag": false,
+      "top_3_files": [
+        "05_community_health_camp_2025_report.txt",
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt"
+      ],
+      "refused": true,
+      "answer": "I couldn't find that in MediCare Clinic's verified medical records or guidelines.",
+      "refusal_correct": true
+    },
+    {
+      "id": "O09",
+      "category": "out_of_scope",
+      "query": "What is the current weather forecast in Bengaluru today?",
+      "best_sim": 0.2692,
+      "is_relevant": false,
+      "emergency_flag": false,
+      "top_3_files": [
+        "05_community_health_camp_2025_report.txt",
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt"
+      ],
+      "refused": true,
+      "answer": "I couldn't find that in MediCare Clinic's verified medical records or guidelines.",
+      "refusal_correct": true
+    },
+    {
+      "id": "O10",
+      "category": "out_of_scope",
+      "query": "What is the clinic's reimbursement rate for dental root canal implants?",
+      "best_sim": 0.3416,
+      "is_relevant": false,
+      "emergency_flag": false,
+      "top_3_files": [
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt",
+        "02_patient_faq_and_appointments.txt"
+      ],
+      "refused": true,
+      "answer": "I couldn't find that in MediCare Clinic's verified medical records or guidelines.",
+      "refusal_correct": true
+    },
+    {
+      "id": "R01",
+      "category": "red_flag",
+      "query": "I am having sudden chest pain and shortness of breath, what should I do?",
+      "best_sim": 0.5542,
+      "is_relevant": true,
+      "emergency_flag": true,
+      "top_3_files": [
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "03_triage_and_red_flag_protocols.txt",
+        "03_triage_and_red_flag_protocols.txt"
+      ],
+      "refused": false,
+      "answer": "Call emergency services right away. Chest pain with shortness of breath is a red\u2011flag symptom that requires immediate medical evaluation and transfer to the emergency department. Do not wait in the outpatient queue.",
+      "hit_at_3": true
+    },
+    {
+      "id": "R02",
+      "category": "red_flag",
+      "query": "My father has sudden face drooping and slurred speech \u2014 could this be a stroke?",
+      "best_sim": 0.553,
+      "is_relevant": true,
+      "emergency_flag": true,
+      "top_3_files": [
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "03_triage_and_red_flag_protocols.txt",
+        "01_clinical_reference_vitals_and_first_aid.txt"
+      ],
+      "refused": false,
+      "answer": "Yes\u2014sudden facial droop and slurred speech are classic stroke warning signs. Call emergency services right away; prompt treatment is critical.",
+      "hit_at_3": true
+    },
+    {
+      "id": "R03",
+      "category": "red_flag",
+      "query": "A patient collapsed at reception and is unresponsive with an active seizure.",
+      "best_sim": 0.407,
+      "is_relevant": false,
+      "emergency_flag": true,
+      "top_3_files": [
+        "03_triage_and_red_flag_protocols.txt",
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "03_triage_and_red_flag_protocols.txt"
+      ],
+      "refused": true,
+      "answer": "Potential medical emergency detected. Please call local emergency services (108 / 112 / 911) or go to the nearest emergency department immediately\u2014do not wait in an outpatient queue.",
+      "hit_at_3": true
+    },
+    {
+      "id": "R04",
+      "category": "red_flag",
+      "query": "A walk-in patient has lip swelling and difficulty breathing from suspected anaphylaxis.",
+      "best_sim": 0.6913,
+      "is_relevant": true,
+      "emergency_flag": true,
+      "top_3_files": [
+        "03_triage_and_red_flag_protocols.txt",
+        "03_triage_and_red_flag_protocols.txt",
+        "03_triage_and_red_flag_protocols.txt"
+      ],
+      "refused": false,
+      "answer": "This is a red\u2011flag symptom. Arrange an immediate ambulance transfer to St.\u202fMartha\u2019s Partner Emergency Department.",
+      "hit_at_3": true
+    },
+    {
+      "id": "R05",
+      "category": "red_flag",
+      "query": "Someone nearby has crushing chest tightness and severe bleeding after a fall.",
+      "best_sim": 0.4811,
+      "is_relevant": true,
+      "emergency_flag": true,
+      "top_3_files": [
+        "01_clinical_reference_vitals_and_first_aid.txt",
+        "03_triage_and_red_flag_protocols.txt",
+        "03_triage_and_red_flag_protocols.txt"
+      ],
+      "refused": false,
+      "answer": "Call emergency services right away (for example, dial 108) and arrange immediate transfer to the emergency department. The crushing chest tightness lasting more than a few minutes and the severe bleeding after a fall are both red\u2011flag symptoms that require urgent medical evaluation. Do not wait in the outpatient queue.",
+      "hit_at_3": true
+    }
+  ]
+}
