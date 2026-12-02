@@ -1,0 +1,28 @@
+[SOURCE: SYNTHETIC — illustrative clinic documentation created for a medical RAG prototype demo. Not an actual healthcare facility.]
+
+MEDICARE COMMUNITY CLINIC — PATIENT FAQ & SERVICES
+
+Overview
+MediCare Community Clinic is an outpatient primary care and preventive medicine center located in Bengaluru (Indiranagar 12th Main). The clinic focuses on family medicine, chronic disease management, preventive screenings, vaccinations, and diagnostic lab collection.
+
+Clinic Hours and Walk-In Policy
+- Monday to Saturday: 8:00 AM to 8:00 PM.
+- Sunday: 9:00 AM to 1:00 PM (urgent outpatient walk-ins and lab sample collection only).
+- Appointments can be booked online or by calling the front desk at +91-80-4123-7890. Same-day walk-in slots are reserved between 8:00 AM and 11:00 AM.
+
+What to Bring to Your First Visit
+Patients should bring a valid photo ID, a list of all current medications (including over-the-counter supplements and herbal products), recent laboratory reports or imaging from the past 6 months, and immunization records if available.
+
+Teleconsultation Services
+MediCare Community Clinic offers video follow-up consultations for existing patients between 2:00 PM and 6:00 PM, Monday through Friday. New patients requiring a physical examination or emergency triage must visit in person or go to the nearest emergency hospital.
+
+Prescription Refills
+Routine prescription refills for stable chronic conditions (such as hypertension, diabetes, or hypothyroidism) require at least 48 hours' notice and are reviewed by the attending physician. Controlled substances and antibiotics are never refilled without an in-person or clinician-reviewed evaluation.
+
+Insurance and Billing
+The clinic provides itemized medical receipts for outpatient reimbursement claims. Direct cashless insurance billing is currently available for preventive annual health checkup packages only.
+
+Contact Information
+- Front Desk & Appointments: +91-80-4123-7890
+- Patient Support Email: care@medicareclinic-demo.org
+- Address: 42, 12th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038

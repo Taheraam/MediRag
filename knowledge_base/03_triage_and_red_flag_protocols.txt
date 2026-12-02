@@ -1,0 +1,27 @@
+[SOURCE: SYNTHETIC — illustrative internal clinic protocol created for a medical RAG prototype demo. Not a live clinical SOP.]
+
+INTERNAL PROTOCOL — NURSE TRIAGE & RED-FLAG ESCALATION
+
+Purpose
+This protocol guides MediCare Community Clinic intake nurses and front-desk staff on identifying urgent symptoms, managing hypertensive crisis readings, and escalating patients to emergency hospital care.
+
+Immediate Emergency Red Flags (Call 108 / Transfer to Emergency Room)
+Any patient presenting with the following must be flagged as Red-Category Immediate Transfer and must NOT wait in the outpatient queue:
+- Chest pain, pressure, or tightness lasting more than 5 minutes or radiating to the jaw, neck, or arm.
+- Acute shortness of breath, stridor, or resting oxygen saturation (SpO2) below 90%.
+- Neurological deficits: sudden facial droop, unilateral arm/leg weakness, slurred speech, sudden severe "thunderclap" headache, or new confusion.
+- Active seizure, fainting (syncope), or unresponsiveness.
+- Severe allergic reaction (anaphylaxis) with lip/tongue swelling, hives, and breathing difficulty.
+
+Clinic Protocol for Hypertensive Crisis Readings
+If an adult patient's blood pressure reaches a hypertensive crisis level (systolic > 180 mmHg and/or diastolic > 120 mmHg):
+1. Seat the patient calmly in Triage Bay 1 and repeat the measurement after 5 minutes using an appropriately sized cuff on both arms.
+2. Assess immediately for target-organ symptoms: chest pain, shortness of breath, blurred vision, severe headache, numbness, or speech difficulty.
+3. If any target-organ symptoms are present, classify as a Hypertensive Emergency and arrange immediate ambulance transfer to St. Martha's Partner Emergency Department.
+4. If the patient is completely asymptomatic on repeat measurement, notify the on-duty physician within 10 minutes for same-day evaluation and medication review; do not discharge the patient without physician sign-off.
+
+Pediatric Fever Escalation
+Infants under 3 months of age with a rectal or axillary temperature of 38.0°C (100.4°F) or higher require immediate same-day pediatric emergency referral regardless of how alert they appear.
+
+Infection Control at Intake
+Patients arriving with cough, fever, and rash or suspected contagious respiratory illness are provided a surgical mask at reception and seated in Isolation Waiting Zone B.
