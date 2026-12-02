@@ -17,7 +17,7 @@ Retrieval-Augmented Generation (RAG) grounds LLM answers by retrieving relevant 
    - **Disclaimer Banner**: Clearly states the assistant is informational only and not a substitute for professional diagnosis or emergency care.
    - **Emergency Red-Flag Detection**: Automatically surfaces an urgent emergency care notice if the user mentions acute red-flag symptoms (e.g., chest pain, shortness of breath, stroke signs).
    - **Pre-LLM Similarity Threshold**: Refuses immediately with `I couldn't find that in MediCare Clinic's verified medical records or guidelines.` if the best similarity score falls below the configurable threshold.
-   - **Strict Clinical System Prompt + Post-LLM Check**: Calls Groq (`llama-3.1-8b-instant`, `temperature=0.0`) using only the retrieved chunks and the last 3 conversation turns, forbidding diagnosis, prescribing, or external speculation.
+   - **Strict Clinical System Prompt + Post-LLM Check**: Calls Groq (`openai/gpt-oss-20b` by default, configurable in the sidebar, `temperature=0.0`) using only the retrieved chunks and the last 3 conversation turns, forbidding diagnosis, prescribing, or external speculation.
 
 ---
 

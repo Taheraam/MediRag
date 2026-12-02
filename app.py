@@ -159,7 +159,17 @@ with st.sidebar:
     st.write(f"• Indexed Knowledge Chunks: `{len(docs)}`")
 
     st.markdown("---")
-    st.write("**Guardrail Parameters:**")
+    st.write("**Model & Guardrail Parameters:**")
+    selected_model = st.selectbox(
+        "Groq LLM Model",
+        options=[
+            "openai/gpt-oss-20b",
+            "qwen/qwen3.8-27b",
+            "openai/gpt-oss-120b",
+        ],
+        index=0,
+        help="Groq chat model used for grounded answer generation.",
+    )
     similarity_threshold = st.slider(
         "Refusal Sensitivity Level",
         min_value=0.25,
@@ -309,7 +319,7 @@ if user_query:
                     docs=docs,
                     doc_embeddings=doc_embeddings,
                     encode_fn=encode_texts,
-                    k_current=3,
+                    k_current=5,
                     k_combined=2,
                     threshold=similarity_threshold,
                 )
@@ -353,10 +363,10 @@ if user_query:
                     try:
                         client = Groq(api_key=groq_api_key)
                         completion = client.chat.completions.create(
-                            model="llama-3.1-8b-instant",
+                            model=selected_model,
                             messages=groq_messages,
                             temperature=0.0,
-                            max_tokens=600,
+                            max_tokens=1024,
                         )
                         answer = completion.choices[0].message.content.strip()
 
