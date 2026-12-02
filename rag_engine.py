@@ -37,7 +37,7 @@ def detect_emergency_keywords(query: str) -> bool:
     return any(re.search(pattern, lowered) for pattern in EMERGENCY_PATTERNS)
 
 
-def _split_long_paragraph(paragraph: str, max_len: int = 750, target_len: int = 550) -> List[str]:
+def _split_long_paragraph(paragraph: str, max_len: int = 450, target_len: int = 320) -> List[str]:
     """Split an oversized paragraph cleanly on line or sentence boundaries."""
     if len(paragraph) <= max_len:
         return [paragraph]
@@ -90,14 +90,24 @@ def load_and_chunk_documents(folder: str = "knowledge_base") -> List[Dict[str, A
 
         content = "".join(lines[start_idx:]).strip()
         paragraphs = [p.strip() for p in content.split("\n\n") if p.strip()]
+        if not paragraphs:
+            continue
 
-        for idx, paragraph in enumerate(paragraphs):
+        # Treat a single-line leading heading as document title context for all chunks
+        doc_title = ""
+        body_paragraphs = paragraphs
+        if len(paragraphs) > 1 and "\n" not in paragraphs[0]:
+            doc_title = paragraphs[0]
+            body_paragraphs = paragraphs[1:]
+
+        for idx, paragraph in enumerate(body_paragraphs):
             sub_chunks = _split_long_paragraph(paragraph)
             for sub_idx, chunk_text in enumerate(sub_chunks):
                 suffix = f"_p{sub_idx + 1}" if len(sub_chunks) > 1 else ""
+                enriched_text = f"[{doc_title}]\n{chunk_text}" if doc_title else chunk_text
                 docs.append(
                     {
-                        "text": chunk_text,
+                        "text": enriched_text,
                         "source_file": filename,
                         "is_synthetic": is_synthetic,
                         "chunk_id": f"{filename}_chunk_{idx}{suffix}",
@@ -120,38 +130,71 @@ def compute_cosine_similarity(query_vector: np.ndarray, doc_vectors: np.ndarray)
     return dot_products / (query_norm * doc_norms)
 
 
+STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "are", "was", "were",
+    "have", "has", "had", "how", "what", "when", "where", "who", "why", "does",
+    "did", "can", "could", "should", "would", "into", "about", "your", "our",
+    "they", "their", "them", "there", "many", "much", "any", "all", "not",
+}
+
+
+def _content_tokens(text: str) -> set:
+    """Extract lowercase alphanumeric content tokens (length >= 3, excluding stopwords)."""
+    tokens = re.findall(r"[a-z0-9]+", text.lower())
+    return {t for t in tokens if len(t) >= 3 and t not in STOPWORDS}
+
+
+def _keyword_overlap_score(query: str, doc_text: str) -> float:
+    """Return fraction of query content tokens present in doc_text."""
+    q_tokens = _content_tokens(query)
+    if not q_tokens:
+        return 0.0
+    d_tokens = _content_tokens(doc_text)
+    return len(q_tokens & d_tokens) / len(q_tokens)
+
+
 def retrieve_top_k_union(
     current_query: str,
     chat_history: List[Dict[str, Any]],
     docs: List[Dict[str, Any]],
     doc_embeddings: np.ndarray,
     encode_fn: Callable[[List[str]], np.ndarray],
-    k_current: int = 3,
+    k_current: int = 5,
     k_combined: int = 2,
     threshold: float = 0.42,
 ) -> Tuple[List[Dict[str, Any]], bool, float]:
-    """Retrieve top chunks for current query + history-combined query and return their union."""
+    """Retrieve top chunks using hybrid semantic + keyword ranking and union over history."""
     if not docs or doc_embeddings.size == 0:
         return [], False, 0.0
 
     curr_vector = encode_fn([current_query])[0]
     curr_sims = compute_cosine_similarity(curr_vector, doc_embeddings)
-    curr_indices = np.argsort(curr_sims)[::-1][:k_current]
-    best_curr_sim = float(curr_sims[curr_indices[0]]) if len(curr_indices) > 0 else 0.0
+    curr_hybrid = np.array([
+        0.85 * float(curr_sims[i]) + 0.15 * _keyword_overlap_score(current_query, docs[i]["text"])
+        for i in range(len(docs))
+    ])
+    curr_indices = np.argsort(curr_hybrid)[::-1][:k_current]
+    best_curr_sim = float(np.max(curr_sims)) if len(curr_sims) > 0 else 0.0
 
     # Combine with previous user turn to resolve implicit medical follow-ups ("that crisis level")
     user_messages = [msg["content"] for msg in chat_history if msg.get("role") == "user"]
     combined_indices: List[int] = []
     combined_sims: Optional[np.ndarray] = None
+    combined_hybrid: Optional[np.ndarray] = None
     best_combined_sim = 0.0
 
     if len(user_messages) > 1:
         combined_query = f"{user_messages[-2]} {current_query}"
         comb_vector = encode_fn([combined_query])[0]
         combined_sims = compute_cosine_similarity(comb_vector, doc_embeddings)
-        combined_indices = list(np.argsort(combined_sims)[::-1][:k_combined])
-        best_combined_sim = float(combined_sims[combined_indices[0]]) if combined_indices else 0.0
+        combined_hybrid = np.array([
+            0.85 * float(combined_sims[i]) + 0.15 * _keyword_overlap_score(combined_query, docs[i]["text"])
+            for i in range(len(docs))
+        ])
+        combined_indices = list(np.argsort(combined_hybrid)[::-1][:k_combined])
+        best_combined_sim = float(np.max(combined_sims)) if len(combined_sims) > 0 else 0.0
 
+    # Relevance gate uses pure semantic cosine similarity so keyword overlap never bypasses refusal
     best_sim = max(best_curr_sim, best_combined_sim)
     is_relevant = best_sim >= threshold
 
@@ -161,25 +204,33 @@ def retrieve_top_k_union(
         retrieved_dict[idx_int] = {
             "doc": docs[idx_int],
             "similarity": float(curr_sims[idx_int]),
+            "_score": float(curr_hybrid[idx_int]),
         }
 
-    if combined_sims is not None:
+    if combined_sims is not None and combined_hybrid is not None:
         for idx in combined_indices:
             idx_int = int(idx)
             sim = float(combined_sims[idx_int])
+            score = float(combined_hybrid[idx_int])
             if idx_int in retrieved_dict:
                 retrieved_dict[idx_int]["similarity"] = max(
                     retrieved_dict[idx_int]["similarity"], sim
+                )
+                retrieved_dict[idx_int]["_score"] = max(
+                    retrieved_dict[idx_int]["_score"], score
                 )
             else:
                 retrieved_dict[idx_int] = {
                     "doc": docs[idx_int],
                     "similarity": sim,
+                    "_score": score,
                 }
 
     merged_results = sorted(
-        retrieved_dict.values(), key=lambda x: x["similarity"], reverse=True
+        retrieved_dict.values(), key=lambda x: x["_score"], reverse=True
     )
+    for item in merged_results:
+        item.pop("_score", None)
     return merged_results, is_relevant, best_sim
 
 
